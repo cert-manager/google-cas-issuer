@@ -123,6 +123,10 @@ podAnnotations: {}
 # overridden, because it must match the Deployment's spec.selector.matchLabels.
 podLabels: {}
 
+# Automounting API credentials for the google-cas-issuer pod.
+# +docs:property
+automountServiceAccountToken: true
+
 # Kubernetes pod resource requests/limits for google-cas-issuer.
 # For example:
 #  limits:
