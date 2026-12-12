@@ -326,8 +326,8 @@ k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVu
 k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
 k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
 k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
-k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
-k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+k8s.io/cli-runtime v0.37.4 h1:hZ1x13VDor+wT8N1zoaqKFuXALlTRzYNkei6MvpHDlg=
+k8s.io/cli-runtime v0.37.4/go.mod h1:zepdP2iZP+jKwO06e0gI4bjYGObvlDyosLmTIcrGzQs=
 k8s.io/client-go v0.37.4 h1:7fEnnYp25zR/fRg352GxRaXC5j6UDtSGTVyfJCwax6Q=
 k8s.io/client-go v0.37.4/go.mod h1:auVTglYR+2XxepIHqEFue8WSmUQhqwMfTb2gtFEaf+M=
 k8s.io/component-base v0.37.2 h1:Ia9IKTg1yWrUntJU5lVetapkC9pXlLg9L6P3R1IkbcY=
