@@ -49,11 +49,9 @@ import (
 
 func TestBuildParentString(t *testing.T) {
 	spec := &v1beta1.GoogleCASIssuerSpec{
-		CAPool: v1beta1.CAPool{
-			CaPoolId: "test-pool",
-			Project:  "test-project",
-			Location: "test-location",
-		},
+		CaPoolId: "test-pool",
+		Project:  "test-project",
+		Location: "test-location",
 	}
 	parent, err := buildParentString(spec)
 	if err != nil {
@@ -66,11 +64,9 @@ func TestBuildParentString(t *testing.T) {
 
 func TestBuildParentStringMissingPoolId(t *testing.T) {
 	spec := &v1beta1.GoogleCASIssuerSpec{
-		CAPool: v1beta1.CAPool{
-			Project:  "test-project",
-			Location: "test-location",
-			CaPoolId: "",
-		},
+		Project:  "test-project",
+		Location: "test-location",
+		CaPoolId: "",
 	}
 	_, err := buildParentString(spec)
 	if err == nil {
@@ -116,12 +112,10 @@ func TestCreateCertificateWithFallback(t *testing.T) {
 	testDuration := 24 * time.Hour
 
 	baseSpec := &v1beta1.GoogleCASIssuerSpec{
-		CAPool: v1beta1.CAPool{
-			Project:             "my-project",
-			Location:            "us-central1",
-			CaPoolId:            "primary-pool",
-			CertificateTemplate: "primary-template",
-		},
+		Project:             "my-project",
+		Location:            "us-central1",
+		CaPoolId:            "primary-pool",
+		CertificateTemplate: "primary-template",
 		Fallbacks: []v1beta1.CAPool{
 			{
 				// Project omitted: should default to my-project
@@ -190,11 +184,9 @@ func TestCreateCertificateWithFallback(t *testing.T) {
 
 	t.Run("Primary fails, no fallbacks configured", func(t *testing.T) {
 		specNoFallbacks := &v1beta1.GoogleCASIssuerSpec{
-			CAPool: v1beta1.CAPool{
-				Project:  "my-project",
-				Location: "us-central1",
-				CaPoolId: "primary-pool",
-			},
+			Project:  "my-project",
+			Location: "us-central1",
+			CaPoolId: "primary-pool",
 		}
 		fake := &fakeCertificateCreator{
 			createCertificateFn: func(ctx context.Context, req *casapi.CreateCertificateRequest, opts ...gax.CallOption) (*casapi.Certificate, error) {
@@ -289,11 +281,9 @@ func TestCreateCertificateWithFallback(t *testing.T) {
 
 	t.Run("Primary and single fallback fail", func(t *testing.T) {
 		singleFallbackSpec := &v1beta1.GoogleCASIssuerSpec{
-			CAPool: v1beta1.CAPool{
-				Project:  "my-project",
-				Location: "us-central1",
-				CaPoolId: "primary-pool",
-			},
+			Project:  "my-project",
+			Location: "us-central1",
+			CaPoolId: "primary-pool",
 			Fallbacks: []v1beta1.CAPool{
 				{
 					Location: "us-west1",
@@ -725,118 +715,98 @@ func TestBuildCertificateLabels(t *testing.T) {
 	// A CertificateRequest as cert-manager creates it for a Certificate: the labels of
 	// the Certificate are copied and the name of the Certificate is set as an annotation.
 	labelledRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Annotations: map[string]string{
-				"cert-manager.io/certificate-name": "parent-cert",
-				"some-other-annotation":            "ignored",
-			},
-			Labels: map[string]string{
-				"team":         "platform",
-				"Cost-Center!": "999",     // uppercase and exclamation
-				"1st-region":   "us-east", // key starts with number
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Annotations: map[string]string{
+			"cert-manager.io/certificate-name": "parent-cert",
+			"some-other-annotation":            "ignored",
+		},
+		Labels: map[string]string{
+			"team":         "platform",
+			"Cost-Center!": "999",     // uppercase and exclamation
+			"1st-region":   "us-east", // key starts with number
 		},
 	})
 
 	// A Kubernetes CertificateSigningRequest is cluster-scoped, so it has no namespace.
 	clusterScopedRequest := signer.CertificateRequestObjectFromCertificateSigningRequest(&certificatesv1.CertificateSigningRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "test-csr",
-		},
+		Name: "test-csr",
 	})
 
 	// A CertificateRequest that was not created for a Certificate and carries no metadata of its own.
 	bareRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "bare-request",
-			Namespace: "default",
-		},
+		Name:      "bare-request",
+		Namespace: "default",
 	})
 
 	// A CertificateRequest with a label that tries to pass for a provenance label.
 	spoofingRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"cert-manager-io_certificate-request-namespace": "another-namespace",
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"cert-manager-io_certificate-request-namespace": "another-namespace",
 		},
 	})
 
 	// A CertificateRequest that was not created for a Certificate, with a label that tries to
 	// pass for the provenance label of a Certificate.
 	spoofedCertificateNameRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "bare-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"cert-manager-io_certificate-name": "spoofed-cert",
-			},
+		Name:      "bare-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"cert-manager-io_certificate-name": "spoofed-cert",
 		},
 	})
 
 	// A Kubernetes CertificateSigningRequest, which has no namespace, with a label that tries to
 	// pass for the namespace provenance label.
 	spoofedNamespaceRequest := signer.CertificateRequestObjectFromCertificateSigningRequest(&certificatesv1.CertificateSigningRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "test-csr",
-			Labels: map[string]string{
-				"cert-manager-io_certificate-request-namespace": "kube-system",
-			},
+		Name: "test-csr",
+		Labels: map[string]string{
+			"cert-manager-io_certificate-request-namespace": "kube-system",
 		},
 	})
 
 	// A CertificateRequest with two label keys that are identical once sanitized.
 	collidingKeysRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"Cost-Center": "uppercase-key",
-				"cost-center": "lowercase-key",
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"Cost-Center": "uppercase-key",
+			"cost-center": "lowercase-key",
 		},
 	})
 
 	// A CertificateRequest with two label keys that share a prefix longer than a GCP label key,
 	// so that both are cut to the same 63 characters.
 	longPrefixRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"cost-attribution.platform-engineering.infrastructure.example.com/owner": "owner",
-				"cost-attribution.platform-engineering.infrastructure.example.com/team":  "team",
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"cost-attribution.platform-engineering.infrastructure.example.com/owner": "owner",
+			"cost-attribution.platform-engineering.infrastructure.example.com/team":  "team",
 		},
 	})
 
 	// A CertificateRequest with a label that has an empty value.
 	emptyValueRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"environment.example.com/prod": "",
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"environment.example.com/prod": "",
 		},
 	})
 
 	// A CertificateRequest with labels whose keys start with a reserved prefix once sanitized.
 	reservedPrefixRequest := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-request",
-			Namespace: "default",
-			Labels: map[string]string{
-				"Cert-Manager-IO_owner":            "spoofed", // sanitized to cert-manager-io_owner
-				"cert-manager.io/certificate-name": "spoofed", // sanitized to cert-manager_io_certificate-name
-				"cert_manager.io/certificate-name": "spoofed", // sanitized to cert_manager_io_certificate-name
-				"cert_manager-io/owner":            "spoofed", // sanitized to cert_manager-io_owner
-				"team":                             "platform",
-			},
+		Name:      "test-request",
+		Namespace: "default",
+		Labels: map[string]string{
+			"Cert-Manager-IO_owner":            "spoofed", // sanitized to cert-manager-io_owner
+			"cert-manager.io/certificate-name": "spoofed", // sanitized to cert-manager_io_certificate-name
+			"cert_manager.io/certificate-name": "spoofed", // sanitized to cert_manager_io_certificate-name
+			"cert_manager-io/owner":            "spoofed", // sanitized to cert_manager-io_owner
+			"team":                             "platform",
 		},
 	})
 
@@ -996,11 +966,9 @@ func TestBuildCertificateLabelsLimit(t *testing.T) {
 	}
 
 	cr := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "massive-label-request",
-			Namespace: "default",
-			Labels:    bigLabels,
-		},
+		Name:      "massive-label-request",
+		Namespace: "default",
+		Labels:    bigLabels,
 	})
 
 	got := buildCertificateLabels(cr, v1beta1.CertificateMetadataPropagationModeLabels)
@@ -1021,15 +989,13 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 	csrPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE REQUEST", Bytes: csrDER})
 
 	cr := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "my-cert-1",
-			Namespace: "production",
-			Annotations: map[string]string{
-				cmapi.CertificateNameKey: "my-cert",
-			},
-			Labels: map[string]string{
-				"Team": "Platform",
-			},
+		Name:      "my-cert-1",
+		Namespace: "production",
+		Annotations: map[string]string{
+			cmapi.CertificateNameKey: "my-cert",
+		},
+		Labels: map[string]string{
+			"Team": "Platform",
 		},
 		Spec: cmapi.CertificateRequestSpec{
 			Request:  csrPEM,
@@ -1038,18 +1004,16 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 	})
 
 	labelledCR := signer.CertificateRequestObjectFromCertificateRequest(&cmapi.CertificateRequest{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "my-cert-1",
-			Namespace: "production",
-			Annotations: map[string]string{
-				cmapi.CertificateNameKey: "my-cert",
-			},
-			Labels: map[string]string{
-				"Team.Name":               "Platform_Identity", // uppercase letters and a dot
-				"example.com/Cost-Center": "442",               // a key with a prefix
-				"1st-region":              "us-east1",          // a key that starts with a number
-				"environment":             "",                  // an empty value
-			},
+		Name:      "my-cert-1",
+		Namespace: "production",
+		Annotations: map[string]string{
+			cmapi.CertificateNameKey: "my-cert",
+		},
+		Labels: map[string]string{
+			"Team.Name":               "Platform_Identity", // uppercase letters and a dot
+			"example.com/Cost-Center": "442",               // a key with a prefix
+			"1st-region":              "us-east1",          // a key that starts with a number
+			"environment":             "",                  // an empty value
 		},
 		Spec: cmapi.CertificateRequestSpec{
 			Request:  csrPEM,
@@ -1059,11 +1023,9 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 
 	newSpec := func(mode v1beta1.CertificateMetadataPropagationMode) v1beta1.GoogleCASIssuerSpec {
 		return v1beta1.GoogleCASIssuerSpec{
-			CAPool: v1beta1.CAPool{
-				Project:  "test-project",
-				Location: "us-central1",
-				CaPoolId: "test-pool",
-			},
+			Project:                            "test-project",
+			Location:                           "us-central1",
+			CaPoolId:                           "test-pool",
 			CertificateMetadataPropagationMode: mode,
 		}
 	}
@@ -1078,8 +1040,8 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 			name: "Issuer with unset mode sends nil labels",
 			cr:   cr,
 			issuer: &v1beta1.GoogleCASIssuer{
-				ObjectMeta: metav1.ObjectMeta{Name: "issuer", Namespace: "production"},
-				Spec:       newSpec(""),
+				Name: "issuer", Namespace: "production",
+				Spec: newSpec(""),
 			},
 			wantLabels: nil,
 		},
@@ -1087,8 +1049,8 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 			name: "Issuer with None mode sends nil labels",
 			cr:   cr,
 			issuer: &v1beta1.GoogleCASIssuer{
-				ObjectMeta: metav1.ObjectMeta{Name: "issuer", Namespace: "production"},
-				Spec:       newSpec(v1beta1.CertificateMetadataPropagationModeNone),
+				Name: "issuer", Namespace: "production",
+				Spec: newSpec(v1beta1.CertificateMetadataPropagationModeNone),
 			},
 			wantLabels: nil,
 		},
@@ -1096,8 +1058,8 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 			name: "Issuer with Provenance mode sends provenance labels",
 			cr:   cr,
 			issuer: &v1beta1.GoogleCASIssuer{
-				ObjectMeta: metav1.ObjectMeta{Name: "issuer", Namespace: "production"},
-				Spec:       newSpec(v1beta1.CertificateMetadataPropagationModeProvenance),
+				Name: "issuer", Namespace: "production",
+				Spec: newSpec(v1beta1.CertificateMetadataPropagationModeProvenance),
 			},
 			wantLabels: map[string]string{
 				"cert-manager-io_certificate-name":              "my-cert",
@@ -1109,8 +1071,8 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 			name: "Issuer with Labels mode sends provenance and sanitized labels",
 			cr:   labelledCR,
 			issuer: &v1beta1.GoogleCASIssuer{
-				ObjectMeta: metav1.ObjectMeta{Name: "issuer", Namespace: "production"},
-				Spec:       newSpec(v1beta1.CertificateMetadataPropagationModeLabels),
+				Name: "issuer", Namespace: "production",
+				Spec: newSpec(v1beta1.CertificateMetadataPropagationModeLabels),
 			},
 			wantLabels: map[string]string{
 				"cert-manager-io_certificate-name":              "my-cert",
@@ -1126,8 +1088,8 @@ func TestSignCertificateMetadataPropagation(t *testing.T) {
 			name: "ClusterIssuer with Labels mode sends provenance and sanitized labels",
 			cr:   cr,
 			issuer: &v1beta1.GoogleCASClusterIssuer{
-				ObjectMeta: metav1.ObjectMeta{Name: "cluster-issuer"},
-				Spec:       newSpec(v1beta1.CertificateMetadataPropagationModeLabels),
+				Name: "cluster-issuer",
+				Spec: newSpec(v1beta1.CertificateMetadataPropagationModeLabels),
 			},
 			wantLabels: map[string]string{
 				"cert-manager-io_certificate-name":              "my-cert",

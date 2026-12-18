@@ -148,11 +148,9 @@ var _ = framework.CasesDescribe("issuers", func() {
 		secret, err := f.KubeClientSet.CoreV1().Secrets(secretNamespace).Create(
 			context.TODO(),
 			&corev1.Secret{
-				ObjectMeta: metav1.ObjectMeta{
-					GenerateName: "google-credentials-",
-					Namespace:    secretNamespace,
-				},
-				Type: corev1.SecretTypeOpaque,
+				GenerateName: "google-credentials-",
+				Namespace:    secretNamespace,
+				Type:         corev1.SecretTypeOpaque,
 				Data: map[string][]byte{
 					"google.json": data,
 				},
@@ -195,11 +193,9 @@ var _ = framework.CasesDescribe("issuers", func() {
 		By("Creating a certificate")
 		certName := "casissuer-e2e-" + util.RandomString(5)
 		_, err = f.CMClientSet.CertmanagerV1().Certificates(cfg.Namespace).Create(context.TODO(), &certmanagerv1.Certificate{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      certName,
-				Namespace: cfg.Namespace,
-				Labels:    t.CertificateLabels,
-			},
+			Name:      certName,
+			Namespace: cfg.Namespace,
+			Labels:    t.CertificateLabels,
 			Spec: certmanagerv1.CertificateSpec{
 				SecretName:  certName,
 				CommonName:  certName,

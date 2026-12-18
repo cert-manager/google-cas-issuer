@@ -66,7 +66,7 @@ var _ = SynchronizedBeforeSuite(func() []byte {
 	if err != nil {
 		klog.Fatalf("Couldn't construct client set: %s", err)
 	}
-	_, err = kubeClientSet.CoreV1().Namespaces().Create(context.TODO(), &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: cfg.Namespace}}, metav1.CreateOptions{})
+	_, err = kubeClientSet.CoreV1().Namespaces().Create(context.TODO(), &corev1.Namespace{Name: cfg.Namespace}, metav1.CreateOptions{})
 	if err != nil {
 		klog.Fatalf("Couldn't create namespace %s: %s", cfg.Namespace, err)
 	}
