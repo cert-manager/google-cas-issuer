@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	cloud.google.com/go/security v1.29.1
 	github.com/cert-manager/cert-manager v1.22.0
-	github.com/cert-manager/issuer-lib v0.13.1
+	github.com/cert-manager/issuer-lib v0.14.0
 	github.com/google/uuid v1.6.0
 	github.com/googleapis/gax-go/v2 v2.27.1
 	github.com/onsi/ginkgo/v2 v2.37.0
