@@ -78,6 +78,10 @@ serviceAccount:
   # Optional annotations to add to the service account
   annotations: {}
 
+  # Automount API credentials for the google-cas-issuer ServiceAccount.
+  # +docs:property
+  # automountServiceAccountToken: true
+
 app:
   # Verbosity of google-cas-issuer logging.
   logLevel: 1 # 1-5
@@ -124,8 +128,18 @@ podAnnotations: {}
 podLabels: {}
 
 # Automounting API credentials for the google-cas-issuer pod.
+# The controller needs a token to reach the Kubernetes API. If you set this
+# to false, mount a projected ServiceAccount token at
+# /var/run/secrets/kubernetes.io/serviceaccount using `volumes` and
+# `volumeMounts`.
 # +docs:property
-automountServiceAccountToken: true
+# automountServiceAccountToken: true
+
+# Additional volumes to add to the google-cas-issuer pod.
+volumes: []
+
+# Additional volume mounts to add to the google-cas-issuer container.
+volumeMounts: []
 
 # Kubernetes pod resource requests/limits for google-cas-issuer.
 # For example:

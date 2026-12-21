@@ -1,0 +1,58 @@
+suite: automountServiceAccountToken and extra volumes
+templates:
+  - templates/deployment.yaml
+  - templates/serviceaccount.yaml
+release:
+  name: rel
+  namespace: cert-manager
+tests:
+  - it: leaves automountServiceAccountToken unset by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.automountServiceAccountToken
+        template: templates/deployment.yaml
+      - notExists:
+          path: automountServiceAccountToken
+        template: templates/serviceaccount.yaml
+
+  - it: renders automountServiceAccountToken false on the pod
+    set:
+      automountServiceAccountToken: false
+    asserts:
+      - equal:
+          path: spec.template.spec.automountServiceAccountToken
+          value: false
+        template: templates/deployment.yaml
+
+  - it: renders automountServiceAccountToken false on the ServiceAccount
+    set:
+      serviceAccount.automountServiceAccountToken: false
+    asserts:
+      - equal:
+          path: automountServiceAccountToken
+          value: false
+        template: templates/serviceaccount.yaml
+
+  - it: renders extra volumes and volumeMounts for a projected token
+    set:
+      automountServiceAccountToken: false
+      volumes:
+        - name: kube-api-access
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3607
+      volumeMounts:
+        - name: kube-api-access
+          mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+          readOnly: true
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0].name
+          value: kube-api-access
+        template: templates/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].volumeMounts[0].mountPath
+          value: /var/run/secrets/kubernetes.io/serviceaccount
+        template: templates/deployment.yaml

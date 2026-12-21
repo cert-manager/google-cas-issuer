@@ -119,6 +119,10 @@ On a key collision these win over the chart's own labels, with one exception: th
 > ```
 
 Optional annotations to add to the service account
+#### **serviceAccount.automountServiceAccountToken** ~ `bool`
+
+Automount API credentials for the google-cas-issuer ServiceAccount.
+
 #### **app.logLevel** ~ `number`
 > Default value:
 > ```yaml
@@ -183,6 +187,26 @@ Optional additional annotations to add to the google-cas-issuer Pods
 > ```
 
 Optional additional labels to add to the google-cas-issuer Pods. On a key collision these win over commonLabels. The "app" label cannot be overridden, because it must match the Deployment's spec.selector.matchLabels.
+#### **automountServiceAccountToken** ~ `bool`
+
+Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, mount a projected ServiceAccount token at  
+/var/run/secrets/kubernetes.io/serviceaccount using `volumes` and  
+`volumeMounts`.
+
+#### **volumes** ~ `array`
+> Default value:
+> ```yaml
+> []
+> ```
+
+Additional volumes to add to the google-cas-issuer pod.
+#### **volumeMounts** ~ `array`
+> Default value:
+> ```yaml
+> []
+> ```
+
+Additional volume mounts to add to the google-cas-issuer container.
 #### **resources** ~ `object`
 > Default value:
 > ```yaml
