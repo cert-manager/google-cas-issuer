@@ -9,6 +9,9 @@
         "app": {
           "$ref": "#/$defs/helm-values.app"
         },
+        "automountServiceAccountToken": {
+          "$ref": "#/$defs/helm-values.automountServiceAccountToken"
+        },
         "commonLabels": {
           "$ref": "#/$defs/helm-values.commonLabels"
         },
@@ -65,6 +68,12 @@
         },
         "topologySpreadConstraints": {
           "$ref": "#/$defs/helm-values.topologySpreadConstraints"
+        },
+        "volumeMounts": {
+          "$ref": "#/$defs/helm-values.volumeMounts"
+        },
+        "volumes": {
+          "$ref": "#/$defs/helm-values.volumes"
         }
       },
       "type": "object"
@@ -165,6 +174,10 @@
       "default": 9402,
       "description": "Port for exposing Prometheus metrics on 0.0.0.0 on path '/metrics'.",
       "type": "number"
+    },
+    "helm-values.automountServiceAccountToken": {
+      "description": "Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, use `volumes` and `volumeMounts` to mount a projected volume at\n/var/run/secrets/kubernetes.io/serviceaccount containing the `token`,\n`ca.crt` and `namespace` files. For an example, see\nhttps://cert-manager.io/docs/installation/best-practice/#restrict-auto-mount-of-service-account-tokens",
+      "type": "boolean"
     },
     "helm-values.commonLabels": {
       "default": {},
@@ -312,6 +325,9 @@
       "properties": {
         "annotations": {
           "$ref": "#/$defs/helm-values.serviceAccount.annotations"
+        },
+        "automountServiceAccountToken": {
+          "$ref": "#/$defs/helm-values.serviceAccount.automountServiceAccountToken"
         }
       },
       "type": "object"
@@ -320,6 +336,10 @@
       "default": {},
       "description": "Optional annotations to add to the service account",
       "type": "object"
+    },
+    "helm-values.serviceAccount.automountServiceAccountToken": {
+      "description": "Automount API credentials for the google-cas-issuer ServiceAccount.",
+      "type": "boolean"
     },
     "helm-values.tolerations": {
       "default": [],
@@ -330,6 +350,18 @@
     "helm-values.topologySpreadConstraints": {
       "default": [],
       "description": "List of Kubernetes TopologySpreadConstraints.\n\nFor example:\ntopologySpreadConstraints:\n- maxSkew: 2\n  topologyKey: topology.kubernetes.io/zone\n  whenUnsatisfiable: ScheduleAnyway\n  labelSelector:\n    matchLabels:\n      app.kubernetes.io/instance: cert-manager\n      app.kubernetes.io/component: controller",
+      "items": {},
+      "type": "array"
+    },
+    "helm-values.volumeMounts": {
+      "default": [],
+      "description": "Additional volume mounts to add to the google-cas-issuer container.",
+      "items": {},
+      "type": "array"
+    },
+    "helm-values.volumes": {
+      "default": [],
+      "description": "Additional volumes to add to the google-cas-issuer pod.",
       "items": {},
       "type": "array"
     }
