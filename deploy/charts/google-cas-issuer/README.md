@@ -189,9 +189,10 @@ Optional additional annotations to add to the google-cas-issuer Pods
 Optional additional labels to add to the google-cas-issuer Pods. On a key collision these win over commonLabels. The "app" label cannot be overridden, because it must match the Deployment's spec.selector.matchLabels.
 #### **automountServiceAccountToken** ~ `bool`
 
-Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, mount a projected ServiceAccount token at  
-/var/run/secrets/kubernetes.io/serviceaccount using `volumes` and  
-`volumeMounts`.
+Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, use `volumes` and `volumeMounts` to mount a projected volume at  
+/var/run/secrets/kubernetes.io/serviceaccount containing the `token`,  
+`ca.crt` and `namespace` files. For an example, see  
+https://cert-manager.io/docs/installation/best-practice/#restrict-auto-mount-of-service-account-tokens
 
 #### **volumes** ~ `array`
 > Default value:

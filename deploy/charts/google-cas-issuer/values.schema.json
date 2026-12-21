@@ -176,7 +176,7 @@
       "type": "number"
     },
     "helm-values.automountServiceAccountToken": {
-      "description": "Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, mount a projected ServiceAccount token at\n/var/run/secrets/kubernetes.io/serviceaccount using `volumes` and\n`volumeMounts`.",
+      "description": "Automounting API credentials for the google-cas-issuer pod. The controller needs a token to reach the Kubernetes API. If you set this to false, use `volumes` and `volumeMounts` to mount a projected volume at\n/var/run/secrets/kubernetes.io/serviceaccount containing the `token`,\n`ca.crt` and `namespace` files. For an example, see\nhttps://cert-manager.io/docs/installation/best-practice/#restrict-auto-mount-of-service-account-tokens",
       "type": "boolean"
     },
     "helm-values.commonLabels": {

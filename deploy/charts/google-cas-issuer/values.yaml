@@ -129,9 +129,10 @@ podLabels: {}
 
 # Automounting API credentials for the google-cas-issuer pod.
 # The controller needs a token to reach the Kubernetes API. If you set this
-# to false, mount a projected ServiceAccount token at
-# /var/run/secrets/kubernetes.io/serviceaccount using `volumes` and
-# `volumeMounts`.
+# to false, use `volumes` and `volumeMounts` to mount a projected volume at
+# /var/run/secrets/kubernetes.io/serviceaccount containing the `token`,
+# `ca.crt` and `namespace` files. For an example, see
+# https://cert-manager.io/docs/installation/best-practice/#restrict-auto-mount-of-service-account-tokens
 # +docs:property
 # automountServiceAccountToken: true
 
