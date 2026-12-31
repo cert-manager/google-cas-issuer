@@ -8,7 +8,7 @@ require (
 	github.com/cert-manager/issuer-lib v0.14.0
 	github.com/google/uuid v1.6.0
 	github.com/googleapis/gax-go/v2 v2.27.1
-	github.com/onsi/ginkgo/v2 v2.40.5
+	github.com/onsi/ginkgo/v2 v2.41.0
 	github.com/onsi/gomega v1.47.6
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
